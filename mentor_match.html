@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentorMatch — Zetech University</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --navy: #0a1f44;
+    --blue: #1a56db;
+    --blue-mid: #2563eb;
+    --sky: #3b82f6;
+    --light-blue: #dbeafe;
+    --pale: #eff6ff;
+    --white: #ffffff;
+    --gray: #64748b;
+    --border: #bfdbfe;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--navy);
+    text-decoration: none;
+  }
+  .nav-logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500; color: var(--gray);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff;
+    padding: 8px 22px; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: background .2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-cta:hover { background: var(--navy); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 48px 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--light-blue); color: var(--blue);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 20px;
+  }
+  .hero-tag .pulse {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--blue);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.4;transform:scale(1.3)}
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 1.15; color: var(--navy); margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue); }
+  .hero p {
+    font-size: 1.05rem; color: var(--gray);
+    line-height: 1.7; max-width: 440px; margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    padding: 13px 28px; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; border: none; transition: all .2s;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--navy); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,86,219,.3); }
+  .btn-outline {
+    background: transparent; color: var(--blue);
+    padding: 13px 28px; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; border: 2px solid var(--border);
+    transition: all .2s; text-decoration: none; display: inline-flex;
+    align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--blue); background: var(--pale); }
+
+  /* hero stats */
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 40px; padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+  .stat-label { font-size: 0.78rem; color: var(--gray); font-weight: 500; }
+
+  /* ── LOGIN/SIGNUP CARD ── */
+  .login-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(37,99,235,.1), 0 4px 16px rgba(0,0,0,.04);
+    padding: 40px;
+    animation: floatIn .6s ease both;
+  }
+  @keyframes floatIn {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .login-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem; color: var(--navy); margin-bottom: 6px;
+  }
+  .login-card .sub { font-size: 0.875rem; color: var(--gray); margin-bottom: 28px; }
+
+  /* auth mode toggle */
+  .auth-mode-toggle {
+    display: flex; gap: 12px; margin-bottom: 28px;
+  }
+  .auth-mode-btn {
+    flex: 1; padding: 10px 0; border-radius: 7px;
+    font-size: 0.875rem; font-weight: 600; border: none; cursor: pointer;
+    background: var(--pale); color: var(--gray); transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .auth-mode-btn.active {
+    background: var(--blue); color: #fff;
+    box-shadow: 0 2px 10px rgba(26,86,219,.35);
+  }
+
+  /* role toggle */
+  .role-toggle {
+    display: flex; gap: 8px; margin-bottom: 28px;
+    background: var(--pale); border-radius: 10px; padding: 5px;
+  }
+  .role-btn {
+    flex: 1; padding: 10px 0; border-radius: 7px;
+    font-size: 0.875rem; font-weight: 600; border: none; cursor: pointer;
+    background: transparent; color: var(--gray); transition: all .2s;
+  }
+  .role-btn.active {
+    background: var(--blue); color: #fff;
+    box-shadow: 0 2px 10px rgba(26,86,219,.35);
+  }
+
+  /* form */
+  .form-group { margin-bottom: 18px; }
+  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--navy); margin-bottom: 7px; letter-spacing: .02em; }
+  input[type=text], input[type=email], input[type=password] {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--border); border-radius: 9px;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: var(--navy);
+    background: var(--pale); transition: border-color .2s, background .2s;
+    outline: none;
+  }
+  input:focus { border-color: var(--blue); background: #fff; }
+
+  .error-msg {
+    color: var(--error); font-size: 0.78rem; margin-top: 6px;
+    display: none; align-items: center; gap: 4px;
+  }
+  .error-msg.show { display: flex; }
+
+  .forgot { font-size: 0.78rem; color: var(--blue); text-decoration: none; float: right; margin-top: -22px; margin-bottom: 4px; }
+  .forgot:hover { text-decoration: underline; }
+
+  .btn-login {
+    width: 100%; padding: 13px;
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; margin-top: 8px;
+    transition: all .2s; font-family: 'DM Sans', sans-serif;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-login:hover { background: var(--navy); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,86,219,.3); }
+  .btn-login:active { transform: translateY(0); }
+  .btn-login:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* demo accounts */
+  .demo-section { margin-top: 24px; }
+  .demo-label {
+    text-align: center; font-size: 0.75rem; color: var(--gray);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .demo-label::before, .demo-label::after {
+    content:''; flex:1; height:1px; background: var(--border);
+  }
+  .demo-accounts { display: flex; flex-direction: column; gap: 8px; }
+  .demo-acc {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--pale);
+    cursor: pointer; transition: all .2s;
+  }
+  .demo-acc:hover { border-color: var(--blue); background: var(--light-blue); }
+  .demo-acc-info { display: flex; flex-direction: column; gap: 1px; }
+  .demo-acc-name { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+  .demo-acc-email { font-size: 0.73rem; color: var(--gray); }
+  .demo-badge {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: .04em;
+    padding: 3px 9px; border-radius: 100px;
+  }
+  .badge-mentor { background: #dbeafe; color: var(--blue); }
+  .badge-mentee { background: #e0f2fe; color: #0369a1; }
+  .badge-coord { background: #f0fdf4; color: #166534; }
+
+  /* ── DASHBOARD (hidden) ── */
+  #dashboard { display: none; }
+  .dash-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 68px; background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+  }
+  .dash-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: #fff; font-weight: 700;
+  }
+  .dash-user {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .dash-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; color: #fff;
+  }
+  .dash-username { font-size: 0.875rem; color: rgba(255,255,255,.8); }
+  .dash-logout {
+    font-size: 0.8rem; color: rgba(255,255,255,.6); cursor: pointer;
+    background: none; border: 1px solid rgba(255,255,255,.2);
+    border-radius: 6px; padding: 5px 12px; transition: all .2s; font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .dash-logout:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .dash-body { padding: 88px 40px 40px; max-width: 1100px; margin: 0 auto; }
+  .dash-welcome {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    border-radius: 16px; padding: 32px 36px; color: #fff; margin-bottom: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-welcome h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 6px; }
+  .dash-welcome p { opacity: .75; font-size: 0.9rem; }
+  .dash-badge-large {
+    background: rgba(255,255,255,.15); padding: 8px 20px;
+    border-radius: 100px; font-size: 0.85rem; font-weight: 700; letter-spacing: .04em;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+
+  .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+  .dash-stat-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    transition: box-shadow .2s;
+  }
+  .dash-stat-card:hover { box-shadow: 0 8px 30px rgba(37,99,235,.1); }
+  .dash-stat-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--light-blue); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px; color: var(--blue);
+  }
+  .dash-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--navy); }
+  .dash-stat-label { font-size: 0.8rem; color: var(--gray); font-weight: 500; margin-top: 2px; }
+
+  .dash-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--navy); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dash-section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  /* match cards */
+  .matches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .match-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 22px;
+    transition: all .2s; cursor: pointer;
+  }
+  .match-card:hover { border-color: var(--blue); box-shadow: 0 8px 30px rgba(37,99,235,.12); transform: translateY(-2px); }
+  .match-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .match-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+  .match-name { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+  .match-title { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+  .match-score {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .score-label { font-size: 0.75rem; color: var(--gray); font-weight: 500; }
+  .score-val { font-size: 0.85rem; font-weight: 700; color: var(--blue); }
+  .score-bar { height: 6px; background: var(--light-blue); border-radius: 100px; margin-bottom: 14px; overflow: hidden; }
+  .score-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--blue), var(--sky)); transition: width .8s ease; }
+  .match-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 0.68rem; font-weight: 600; padding: 3px 9px;
+    background: var(--light-blue); color: var(--blue);
+    border-radius: 100px;
+  }
+  .btn-request {
+    width: 100%; padding: 9px; background: var(--pale);
+    color: var(--blue); border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-request:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-request.sent { background: #dcfce7; color: var(--success); border-color: #86efac; cursor: default; }
+
+  /* confirm modal */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(10,31,68,.45); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: #fff; border-radius: 18px; padding: 36px;
+    max-width: 400px; width: 90%;
+    box-shadow: 0 24px 80px rgba(10,31,68,.25);
+    animation: modalPop .25s ease;
+  }
+  @keyframes modalPop { from{opacity:0;transform:scale(.93)} to{opacity:1;transform:scale(1)} }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 10px; color: var(--navy); }
+  .modal p { font-size: 0.9rem; color: var(--gray); margin-bottom: 26px; line-height: 1.6; }
+  .modal-btns { display: flex; gap: 12px; }
+  .modal-btns button { 
+    flex: 1; padding: 11px; border-radius: 9px; font-size: 0.9rem; font-weight: 600; 
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-cancel { background: var(--pale); color: var(--gray); border: 1.5px solid var(--border); }
+  .btn-cancel:hover { border-color: var(--gray); }
+  .btn-send { background: var(--blue); color: #fff; border: none; }
+  .btn-send:hover { background: var(--navy); }
+
+  /* toast */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px; z-index: 300;
+    background: var(--navy); color: #fff;
+    padding: 14px 22px; border-radius: 12px;
+    font-size: 0.875rem; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(10,31,68,.3);
+    transform: translateY(80px); opacity: 0;
+    transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── FEATURES SECTION ── */
+  #features {
+    padding: 100px 48px; background: var(--pale);
+  }
+  .section-center { text-align: center; max-width: 560px; margin: 0 auto 60px; }
+  .section-tag {
+    display: inline-block; background: var(--light-blue); color: var(--blue);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+  }
+  .section-center h2 {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--navy); margin-bottom: 14px;
+  }
+  .section-center p { font-size: 0.975rem; color: var(--gray); line-height: 1.7; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .feature-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    transition: all .25s;
+  }
+  .feature-card:hover { border-color: var(--blue); box-shadow: 0 12px 40px rgba(37,99,235,.1); transform: translateY(-3px); }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px; color: #fff;
+  }
+  .feature-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .feature-card p { font-size: 0.875rem; color: var(--gray); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 100px 48px; max-width: 900px; margin: 0 auto;
+  }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .steps::before {
+    content: ''; position: absolute; top: 28px; left: 60px; right: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--sky));
+  }
+  .step { text-align: center; padding: 0 12px; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700;
+    margin: 0 auto 16px; position: relative; z-index: 1;
+    border: 4px solid var(--white); box-shadow: 0 0 0 2px var(--blue);
+  }
+  .step h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .step p { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── CREDITS ── */
+  /* Credits Section - Developed by Wesley */
+  #credits {
+    background: var(--navy); padding: 80px 48px;
+  }
+  .credits-inner { max-width: 900px; margin: 0 auto; }
+  .credits-inner .section-tag { background: rgba(59,130,246,.2); color: #93c5fd; }
+  .credits-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: #fff; margin-bottom: 12px;
+  }
+  .credits-sub { font-size: 0.95rem; color: rgba(255,255,255,.55); margin-bottom: 48px; max-width: 500px; }
+  .credits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 48px; }
+  .credit-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px; padding: 28px; text-align: center;
+    transition: all .2s;
+  }
+  .credit-card:hover { background: rgba(59,130,246,.15); border-color: rgba(59,130,246,.4); }
+  
+  /* Image upload styling */
+  .credit-image-container {
+    width: 80px; height: 80px; border-radius: 50%;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid rgba(255,255,255,.2);
+    position: relative;
+  }
+  .credit-image-container img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .credit-image-container.placeholder {
+    font-size: 1.5rem; font-weight: 700; color: #fff;
+  }
+  
+  .credit-logo-container {
+    width: 80px; height: 80px; border-radius: 12px;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    background: rgba(255,255,255,.95);
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px;
+    border: 2px solid rgba(255,255,255,.2);
+  }
+  .credit-logo-container img {
+    width: 100%; height: 100%; object-fit: contain;
+  }
+  
+  .credit-name { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .credit-id { font-size: 0.78rem; color: rgba(255,255,255,.45); margin-bottom: 8px; }
+  .credit-role {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: .04em;
+    padding: 4px 12px; border-radius: 100px;
+    background: rgba(59,130,246,.2); color: #93c5fd;
+  }
+  
+  .credits-footer {
+    border-top: 1px solid rgba(255,255,255,.1); padding-top: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .credits-footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: #fff; font-weight: 700;
+  }
+  .credits-footer p { font-size: 0.82rem; color: rgba(255,255,255,.4); }
+  
+  .zetech-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    padding: 8px 18px; border-radius: 8px;
+  }
+  .zetech-logo-small {
+    width: 24px; height: 24px; border-radius: 4px;
+    background: rgba(255,255,255,.95);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3px;
+  }
+  .zetech-logo-small img {
+    width: 100%; height: 100%; object-fit: contain;
+  }
+  .zetech-badge span { font-size: 0.8rem; color: rgba(255,255,255,.6); font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 110px 24px 60px; }
+    nav { padding: 0 24px; }
+    nav .nav-links { display: none; }
+    #features { padding: 60px 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .dash-grid { grid-template-columns: 1fr 1fr; }
+    .credits-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .steps::before { display: none; }
+    #how { padding: 60px 24px; }
+    #credits { padding: 60px 24px; }
+    .credits-footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  /* notification dot on nav */
+  .notif { position: relative; }
+  .notif-dot {
+    position: absolute; top: -2px; right: -2px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ef4444; border: 2px solid #fff;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LANDING PAGE ── -->
+<div id="landing">
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" href="#"><span class="dot"></span>MentorMatch</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#credits">Credits</a>
+    </div>
+    <a href="#" class="nav-cta" onclick="scrollToLogin()">
+      <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+      Sign In
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag"><span class="pulse"></span>Zetech University — Diploma in IT</div>
+      <h1>Smart <em>Mentor–Mentee</em> Matching for Campus Clubs</h1>
+      <p>An automated system that connects students with the right mentors based on shared interests, goals, and availability — eliminating guesswork and manual matching.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToLogin()">
+          <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+          Get Started
+        </button>
+        <a class="btn-outline" href="#how">
+          <i data-lucide="info" style="width:18px;height:18px;"></i>
+          See How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">95%</span><span class="stat-label">Match Accuracy</span></div>
+        <div class="stat"><span class="stat-num">3x</span><span class="stat-label">Faster Than Manual</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Human Bias</span></div>
+      </div>
+    </div>
+
+    <!-- LOGIN/SIGNUP CARD -->
+    <div class="login-card" id="loginCard">
+      <h2 id="authTitle">Welcome Back</h2>
+      <p class="sub" id="authSub">Sign in to access your personalised dashboard</p>
+
+      <!-- Auth Mode Toggle -->
+      <div class="auth-mode-toggle">
+        <button class="auth-mode-btn active" id="loginModeBtn" onclick="setAuthMode('login')">
+          <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+          Sign In
+        </button>
+        <button class="auth-mode-btn" id="signupModeBtn" onclick="setAuthMode('signup')">
+          <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Role Toggle -->
+      <div class="role-toggle">
+        <button class="role-btn active" id="menteeBtn" onclick="setRole('mentee')">Mentee</button>
+        <button class="role-btn" id="mentorBtn" onclick="setRole('mentor')">Mentor</button>
+        <button class="role-btn" id="coordBtn" onclick="setRole('coordinator')">Coordinator</button>
+      </div>
+
+      <!-- Name field (signup only) -->
+      <div class="form-group" id="nameGroup" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="nameInput" placeholder="e.g. Alex Njoroge">
+        <div class="error-msg" id="nameError">
+          <i data-lucide="alert-circle" style="width:14px;height:14px;"></i>
+          <span>Please enter your full name</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="emailInput" placeholder="e.g. alex@zetech.ac.ke">
+        <div class="error-msg" id="emailError">
+          <i data-lucide="alert-circle" style="width:14px;height:14px;"></i>
+          <span>Please enter a valid email</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="passInput" placeholder="••••••••">
+        <a href="#" class="forgot" id="forgotLink">Forgot password?</a>
+        <div class="error-msg" id="passError">
+          <i data-lucide="alert-circle" style="width:14px;height:14px;"></i>
+          <span>Password must be at least 6 characters</span>
+        </div>
+      </div>
+      <button class="btn-login" onclick="handleAuth()" id="authBtn">
+        <i data-lucide="log-in" style="width:18px;height:18px;" id="authBtnIcon"></i>
+        <span id="authBtnText">Sign In</span>
+      </button>
+
+      <div class="demo-section" id="demoSection">
+        <div class="demo-label">Demo Accounts — click to fill</div>
+        <div class="demo-accounts">
+          <div class="demo-acc" onclick="fillDemo('alex.njoroge@zetech.ac.ke','demo123','mentee')">
+            <div class="demo-acc-info">
+              <span class="demo-acc-name">Alex Njoroge</span>
+              <span class="demo-acc-email">alex.njoroge@zetech.ac.ke</span>
+            </div>
+            <span class="demo-badge badge-mentee">Mentee</span>
+          </div>
+          <div class="demo-acc" onclick="fillDemo('sarah.wanjiku@zetech.ac.ke','demo123','mentor')">
+            <div class="demo-acc-info">
+              <span class="demo-acc-name">Sarah Wanjiku</span>
+              <span class="demo-acc-email">sarah.wanjiku@zetech.ac.ke</span>
+            </div>
+            <span class="demo-badge badge-mentor">Mentor</span>
+          </div>
+          <div class="demo-acc" onclick="fillDemo('dr.kamau@zetech.ac.ke','demo123','coordinator')">
+            <div class="demo-acc-info">
+              <span class="demo-acc-name">Dr. Kamau</span>
+              <span class="demo-acc-email">dr.kamau@zetech.ac.ke</span>
+            </div>
+            <span class="demo-badge badge-coord">Coordinator</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-center">
+      <span class="section-tag">Core Features</span>
+      <h2>Everything a Mentorship Program Needs</h2>
+      <p>Built around the real challenges faced by college mentorship coordinators — manual work, poor matches, and lack of data.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i data-lucide="target" style="width:24px;height:24px;"></i>
+        </div>
+        <h3>Automated Matching Algorithm</h3>
+        <p>Calculates a compatibility score by comparing mentee interest tags against mentor skill profiles — no manual effort needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i data-lucide="user" style="width:24px;height:24px;"></i>
+        </div>
+        <h3>Role-Based Profiles</h3>
+        <p>Separate, tailored dashboards for mentees, mentors, and coordinators — each with tools designed for their specific needs.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i data-lucide="bell" style="width:24px;height:24px;"></i>
+        </div>
+        <h3>Instant Request Notifications</h3>
+        <p>When a mentee sends a request, the prospective mentor is notified immediately, enabling faster response and engagement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i data-lucide="shield-check" style="width:24px;height:24px;"></i>
+        </div>
+        <h3>Secure Authentication</h3>
+        <p>Credentials are validated against the database before access is granted, with role-specific redirects post-login.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i data-lucide="bar-chart-3" style="width:24px;height:24px;"></i>
+        </div>
+        <h3>Coordinator Dashboard</h3>
+        <p>Programme administrators can view all participants, track active matches, and generate pairing reports in one place.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i data-lucide="tags" style="width:24px;height:24px;"></i>
+        </div>
+        <h3>Interest Tag System</h3>
+        <p>Users select skills and interests from a standardised list that the system converts to database IDs for accurate matching logic.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="section-center" style="max-width:100%;">
+      <span class="section-tag">The Process</span>
+      <h2>How MentorMatch Works</h2>
+      <p style="margin-bottom:50px;">Four simple steps from sign-up to a successful mentorship pairing.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Create Profile</h4>
+        <p>Sign up and select your role. Fill in your bio and choose interest / skill tags.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Algorithm Runs</h4>
+        <p>The system compares your tags against all compatible users and scores each match.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Browse Matches</h4>
+        <p>View your top-ranked matches with compatibility scores prominently displayed.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Connect</h4>
+        <p>Send a mentorship request. The mentor is notified and the connection is recorded.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS - Developed by Wesley -->
+  <section id="credits">
+    <div class="credits-inner">
+      <span class="section-tag">Project Credits</span>
+      <h2 class="credits-title">Built with Dedication</h2>
+      <p class="credits-sub">Developed as a system documentation project in partial fulfilment for the Diploma in Information Technology at Zetech University.</p>
+
+      <div class="credits-grid">
+        <!-- Developer Card -->
+        <div class="credit-card">
+          <div class="credit-image-container placeholder" id="developerImageContainer">
+            <span id="developerInitials">GW</span>
+          </div>
+          <input type="file" id="developerImageUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'developer')">
+          <button onclick="document.getElementById('developerImageUpload').click()" style="font-size:0.7rem;color:rgba(255,255,255,.5);background:none;border:1px solid rgba(255,255,255,.15);padding:4px 12px;border-radius:6px;cursor:pointer;margin-bottom:10px;">
+            Upload Photo
+          </button>
+          <div class="credit-name">Gachoki Wesley Munene</div>
+          <div class="credit-id">DIT-01-0009/2025</div>
+          <span class="credit-role">Project Developer</span>
+        </div>
+        
+        <!-- Institution Card -->
+        <div class="credit-card">
+          <div class="credit-logo-container" id="institutionLogoContainer">
+            <i data-lucide="building-2" style="width:40px;height:40px;color:var(--blue);"></i>
+          </div>
+          <input type="file" id="institutionLogoUpload" accept="image/*" style="display:none;" onchange="handleImageUpload(event, 'institution')">
+          <button onclick="document.getElementById('institutionLogoUpload').click()" style="font-size:0.7rem;color:rgba(255,255,255,.5);background:none;border:1px solid rgba(255,255,255,.15);padding:4px 12px;border-radius:6px;cursor:pointer;margin-bottom:10px;">
+            Upload Logo
+          </button>
+          <div class="credit-name">Zetech University</div>
+          <div class="credit-id">Diploma in Information Technology</div>
+          <span class="credit-role">Awarding Institution</span>
+        </div>
+      </div>
+
+      <div class="credits-footer">
+        <div>
+          <div class="credits-footer-logo">MentorMatch</div>
+          <p>System Documentation · March 2026</p>
+        </div>
+        <div class="zetech-badge">
+          <div class="zetech-logo-small" id="zetechLogoSmall">
+            <i data-lucide="graduation-cap" style="width:100%;height:100%;color:var(--blue);"></i>
+          </div>
+          <span>Zetech University — Inventing the Future</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end landing -->
+
+
+<!-- ── DASHBOARD ── -->
+<div id="dashboard">
+  <nav class="dash-nav">
+    <div class="dash-logo">MentorMatch</div>
+    <div class="dash-user">
+      <div class="dash-avatar" id="dashAvatarNav">AJ</div>
+      <span class="dash-username" id="dashUserName">Alex Njoroge</span>
+      <button class="dash-logout" onclick="logout()">
+        <i data-lucide="log-out" style="width:14px;height:14px;"></i>
+        Sign Out
+      </button>
+    </div>
+  </nav>
+
+  <div class="dash-body">
+    <!-- welcome banner -->
+    <div class="dash-welcome">
+      <div>
+        <h2 id="dashGreeting">Welcome back, Alex!</h2>
+        <p id="dashSubGreeting">Here are your top mentor matches based on your interests.</p>
+      </div>
+      <span class="dash-badge-large" id="dashRoleBadge">MENTEE</span>
+    </div>
+
+    <!-- stats -->
+    <div class="dash-grid" id="dashStats">
+      <!-- injected by JS -->
+    </div>
+
+    <!-- matches -->
+    <div id="matchesSection">
+      <div class="dash-section-title" id="matchesTitle">Your Top Matches</div>
+      <div class="matches-grid" id="matchesGrid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3>Confirm Request</h3>
+    <p id="modalText">Send mentorship request to <strong>Sarah W.</strong>?</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+        Cancel
+      </button>
+      <button class="btn-send" onclick="confirmRequest()">
+        <i data-lucide="check" style="width:16px;height:16px;"></i>
+        Send Request
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i data-lucide="check-circle" style="width:18px;height:18px;" id="toastIcon"></i>
+  <span id="toastMsg">Request sent!</span>
+</div>
+
+
+<script>
+// ─── MOCK DATABASE ───────────────────────────────────────
+// Simulates a user database with localStorage persistence
+const DB = {
+  // Get all users from localStorage
+  getUsers: function() {
+    const stored = localStorage.getItem('mentormatch_users');
+    if (stored) {
+      return JSON.parse(stored);
+    }
+    // Default demo accounts
+    return {
+      'alex.njoroge@zetech.ac.ke':  { pass:'demo123', role:'mentee',      name:'Alex Njoroge',    initials:'AN' },
+      'sarah.wanjiku@zetech.ac.ke':  { pass:'demo123', role:'mentor',      name:'Sarah Wanjiku',   initials:'SW' },
+      'dr.kamau@zetech.ac.ke':   { pass:'demo123', role:'coordinator', name:'Dr. Kamau',       initials:'DK' },
+    };
+  },
+  
+  // Save users to localStorage
+  saveUsers: function(users) {
+    localStorage.setItem('mentormatch_users', JSON.stringify(users));
+  },
+  
+  // Check if email exists
+  emailExists: function(email) {
+    const users = this.getUsers();
+    return email in users;
+  },
+  
+  // Add new user
+  addUser: function(email, password, role, name) {
+    const users = this.getUsers();
+    const initials = name.split(' ').map(n => n[0]).join('').toUpperCase();
+    users[email] = {
+      pass: password,
+      role: role,
+      name: name,
+      initials: initials
+    };
+    this.saveUsers(users);
+    return users[email];
+  },
+  
+  // Authenticate user
+  authenticate: function(email, password) {
+    const users = this.getUsers();
+    const user = users[email];
+    if (user && user.pass === password) {
+      return user;
+    }
+    return null;
+  }
+};
+
+// ─── DATA ───────────────────────────────────────────────
+const mentorMatches = [
+  { name:'Sarah Wanjiku',  title:'Senior — Computer Science', score:95, tags:['Coding','Web Dev','Python'], initials:'SW' },
+  { name:'James Otieno',   title:'Alumni — Software Engineer', score:88, tags:['JavaScript','Databases'],   initials:'JO' },
+  { name:'Grace Muthoni',  title:'Lecturer — IT Faculty',      score:82, tags:['Networking','Support'],     initials:'GM' },
+  { name:'Brian Kariuki',  title:'Senior — Data Science',      score:76, tags:['Economics','Python','ML'],  initials:'BK' },
+];
+
+const pendingRequests = [
+  { name:'Kevin Mutua',    title:'Mentee — Year 1', score:91, tags:['Coding','Web Dev'],          initials:'KM' },
+  { name:'Liz Wairimu',    title:'Mentee — Year 2', score:85, tags:['Marketing','Public Speaking'],initials:'LW' },
+];
+
+const coordStats = [
+  { icon:'users', num:42, label:'Total Participants' },
+  { icon:'handshake', num:18, label:'Active Matches' },
+  { icon:'clock', num:6,  label:'Pending Requests' },
+  { icon:'check-circle', num:24, label:'Completed Sessions' },
+];
+
+let currentRole = 'mentee';
+let authMode = 'login'; // 'login' or 'signup'
+let pendingTarget = null;
+let pendingBtn   = null;
+
+// ─── AUTH MODE TOGGLE ─────────────────────────────────────
+function setAuthMode(mode) {
+  authMode = mode;
+  const loginBtn = document.getElementById('loginModeBtn');
+  const signupBtn = document.getElementById('signupModeBtn');
+  const nameGroup = document.getElementById('nameGroup');
+  const forgotLink = document.getElementById('forgotLink');
+  const demoSection = document.getElementById('demoSection');
+  const authTitle = document.getElementById('authTitle');
+  const authSub = document.getElementById('authSub');
+  const authBtnText = document.getElementById('authBtnText');
+  const authBtnIcon = document.getElementById('authBtnIcon');
+  
+  if (mode === 'login') {
+    loginBtn.classList.add('active');
+    signupBtn.classList.remove('active');
+    nameGroup.style.display = 'none';
+    forgotLink.style.display = 'block';
+    demoSection.style.display = 'block';
+    authTitle.textContent = 'Welcome Back';
+    authSub.textContent = 'Sign in to access your personalised dashboard';
+    authBtnText.textContent = 'Sign In';
+    authBtnIcon.setAttribute('data-lucide', 'log-in');
+  } else {
+    signupBtn.classList.add('active');
+    loginBtn.classList.remove('active');
+    nameGroup.style.display = 'block';
+    forgotLink.style.display = 'none';
+    demoSection.style.display = 'none';
+    authTitle.textContent = 'Create Account';
+    authSub.textContent = 'Join the MentorMatch community today';
+    authBtnText.textContent = 'Create Account';
+    authBtnIcon.setAttribute('data-lucide', 'user-plus');
+  }
+  
+  // Re-initialize Lucide icons
+  lucide.createIcons();
+  
+  // Clear errors
+  clearErrors();
+}
+
+// ─── ROLE SELECTION ──────────────────────────────────────
+function setRole(role) {
+  currentRole = role;
+  ['menteeBtn','mentorBtn','coordBtn'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById(role === 'coordinator' ? 'coordBtn' : role+'Btn').classList.add('active');
+}
+
+// ─── DEMO ACCOUNT FILL ───────────────────────────────────
+function fillDemo(email, pass, role) {
+  document.getElementById('emailInput').value = email;
+  document.getElementById('passInput').value  = pass;
+  setRole(role);
+  setAuthMode('login');
+}
+
+// ─── VALIDATION ──────────────────────────────────────────
+function clearErrors() {
+  document.getElementById('nameError').classList.remove('show');
+  document.getElementById('emailError').classList.remove('show');
+  document.getElementById('passError').classList.remove('show');
+}
+
+function validateEmail(email) {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email);
+}
+
+function showError(field, message) {
+  const errorEl = document.getElementById(field + 'Error');
+  if (message) {
+    errorEl.querySelector('span').textContent = message;
+  }
+  errorEl.classList.add('show');
+}
+
+// ─── AUTHENTICATION HANDLER ──────────────────────────────
+function handleAuth() {
+  clearErrors();
+  
+  const email = document.getElementById('emailInput').value.trim();
+  const pass  = document.getElementById('passInput').value.trim();
+  const name  = document.getElementById('nameInput').value.trim();
+  
+  let hasError = false;
+  
+  if (authMode === 'signup') {
+    if (!name) {
+      showError('name');
+      hasError = true;
+    }
+  }
+  
+  if (!email || !validateEmail(email)) {
+    showError('email');
+    hasError = true;
+  }
+  
+  if (!pass || pass.length < 6) {
+    showError('pass', 'Password must be at least 6 characters');
+    hasError = true;
+  }
+  
+  if (hasError) return;
+  
+  if (authMode === 'login') {
+    // Login
+    const user = DB.authenticate(email, pass);
+    if (!user) {
+      showError('email', 'Invalid email or password');
+      showError('pass', 'Invalid email or password');
+      showToast('error', 'Invalid credentials');
+      return;
+    }
+    
+    // Success
+    document.getElementById('landing').style.display   = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    window.scrollTo(0,0);
+    buildDashboard(user);
+    
+  } else {
+    // Signup
+    if (DB.emailExists(email)) {
+      showError('email', 'Email already registered');
+      showToast('error', 'Email already in use');
+      return;
+    }
+    
+    const user = DB.addUser(email, pass, currentRole, name);
+    showToast('success', 'Account created successfully!');
+    
+    // Auto-login after signup
+    setTimeout(() => {
+      document.getElementById('landing').style.display   = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      window.scrollTo(0,0);
+      buildDashboard(user);
+    }, 1000);
+  }
+}
+
+function scrollToLogin() {
+  document.getElementById('loginCard').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+// ─── DASHBOARD BUILD ─────────────────────────────────────
+function buildDashboard(u) {
+  document.getElementById('dashAvatarNav').textContent = u.initials;
+  document.getElementById('dashUserName').textContent  = u.name;
+  document.getElementById('dashGreeting').textContent  = 'Welcome back, ' + u.name.split(' ')[0] + '!';
+  document.getElementById('dashRoleBadge').textContent = u.role.toUpperCase();
+
+  const statsEl = document.getElementById('dashStats');
+  const matchesSection  = document.getElementById('matchesSection');
+
+  if (u.role === 'mentee') {
+    document.getElementById('dashSubGreeting').textContent = 'Here are your top mentor matches based on your interests.';
+    statsEl.style.gridTemplateColumns = 'repeat(3,1fr)';
+    statsEl.innerHTML = `
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="target"></i></div>
+        <div class="dash-stat-num">4</div>
+        <div class="dash-stat-label">Potential Matches</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="mail"></i></div>
+        <div class="dash-stat-num">1</div>
+        <div class="dash-stat-label">Request Sent</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="bookmark"></i></div>
+        <div class="dash-stat-num">5</div>
+        <div class="dash-stat-label">My Interests</div>
+      </div>`;
+    renderMatches(mentorMatches, 'mentee');
+    matchesSection.style.display = 'block';
+
+  } else if (u.role === 'mentor') {
+    document.getElementById('dashSubGreeting').textContent = 'Mentees are waiting to connect with you.';
+    statsEl.style.gridTemplateColumns = 'repeat(3,1fr)';
+    statsEl.innerHTML = `
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="user-plus"></i></div>
+        <div class="dash-stat-num">2</div>
+        <div class="dash-stat-label">Pending Requests</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="users"></i></div>
+        <div class="dash-stat-num">3</div>
+        <div class="dash-stat-label">Active Mentees</div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="star"></i></div>
+        <div class="dash-stat-num">4.8</div>
+        <div class="dash-stat-label">Avg. Rating</div>
+      </div>`;
+    document.getElementById('matchesTitle').textContent = 'Mentees Matched to You';
+    renderMatches(pendingRequests, 'mentor');
+    matchesSection.style.display = 'block';
+
+  } else {
+    document.getElementById('dashSubGreeting').textContent = 'Overview of the mentorship programme.';
+    statsEl.style.gridTemplateColumns = 'repeat(4,1fr)';
+    statsEl.innerHTML = coordStats.map(s => `
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon"><i data-lucide="${s.icon}"></i></div>
+        <div class="dash-stat-num">${s.num}</div>
+        <div class="dash-stat-label">${s.label}</div>
+      </div>`).join('');
+    document.getElementById('matchesTitle').textContent = 'All Active Matches';
+    renderMatches([...mentorMatches, ...pendingRequests], 'coordinator');
+    matchesSection.style.display = 'block';
+  }
+  
+  // Re-initialize Lucide icons
+  lucide.createIcons();
+}
+
+function renderMatches(data, role) {
+  const grid = document.getElementById('matchesGrid');
+  grid.innerHTML = data.map((m, i) => `
+    <div class="match-card">
+      <div class="match-card-top">
+        <div class="match-avatar">${m.initials}</div>
+        <div><div class="match-name">${m.name}</div><div class="match-title">${m.title}</div></div>
+      </div>
+      <div class="match-score">
+        <span class="score-label">Compatibility</span>
+        <span class="score-val">${m.score}%</span>
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:${m.score}%"></div></div>
+      <div class="match-tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      ${role === 'mentee'
+        ? `<button class="btn-request" id="req-${i}" onclick="openModal('${m.name}', ${i})">
+             <i data-lucide="send" style="width:14px;height:14px;"></i>
+             Request Mentorship
+           </button>`
+        : role === 'mentor'
+        ? `<button class="btn-request" id="req-${i}" onclick="acceptRequest('${m.name}', ${i})">
+             <i data-lucide="check" style="width:14px;height:14px;"></i>
+             Accept Request
+           </button>`
+        : `<button class="btn-request" id="req-${i}" onclick="viewDetails('${m.name}', ${i})">
+             <i data-lucide="eye" style="width:14px;height:14px;"></i>
+             View Details
+           </button>`
+      }
+    </div>`).join('');
+  
+  // Re-initialize Lucide icons
+  lucide.createIcons();
+}
+
+// ─── MODALS & ACTIONS ────────────────────────────────────
+function openModal(name, idx) {
+  pendingTarget = name;
+  pendingBtn    = document.getElementById('req-' + idx);
+  document.getElementById('modalText').innerHTML = `Send a mentorship request to <strong>${name}</strong>? They will be notified immediately.`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function confirmRequest() {
+  closeModal();
+  if (pendingBtn) {
+    pendingBtn.innerHTML = '<i data-lucide="check" style="width:14px;height:14px;"></i> Request Sent';
+    pendingBtn.classList.add('sent');
+    lucide.createIcons();
+  }
+  showToast('success', 'Request sent to ' + pendingTarget + '!');
+}
+
+function acceptRequest(name, idx) {
+  const btn = document.getElementById('req-' + idx);
+  btn.innerHTML = '<i data-lucide="check" style="width:14px;height:14px;"></i> Accepted';
+  btn.classList.add('sent');
+  lucide.createIcons();
+  showToast('success', 'You accepted ' + name + '\'s request!');
+}
+
+function viewDetails(name) {
+  showToast('info', 'Viewing details for ' + name);
+}
+
+// ─── TOAST ───────────────────────────────────────────────
+function showToast(type, msg) {
+  const t = document.getElementById('toast');
+  const icon = document.getElementById('toastIcon');
+  document.getElementById('toastMsg').textContent = msg;
+  
+  // Set icon based on type
+  if (type === 'success') {
+    icon.setAttribute('data-lucide', 'check-circle');
+  } else if (type === 'error') {
+    icon.setAttribute('data-lucide', 'alert-circle');
+  } else {
+    icon.setAttribute('data-lucide', 'info');
+  }
+  
+  lucide.createIcons();
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ─── LOGOUT ──────────────────────────────────────────────
+function logout() {
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('landing').style.display   = 'block';
+  document.getElementById('emailInput').value = '';
+  document.getElementById('passInput').value  = '';
+  document.getElementById('nameInput').value  = '';
+  setAuthMode('login');
+  window.scrollTo(0, 0);
+}
+
+// ─── IMAGE UPLOAD HANDLERS - Wesley ──────────────────────
+function handleImageUpload(event, type) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const imgData = e.target.result;
+    
+    // Store in localStorage
+    localStorage.setItem('mentormatch_' + type + '_image', imgData);
+    
+    // Update UI
+    if (type === 'developer') {
+      const container = document.getElementById('developerImageContainer');
+      container.classList.remove('placeholder');
+      container.innerHTML = `<img src="${imgData}" alt="Developer">`;
+    } else if (type === 'institution') {
+      const container = document.getElementById('institutionLogoContainer');
+      container.innerHTML = `<img src="${imgData}" alt="Institution Logo">`;
+      
+      // Also update the small logo in footer
+      const smallLogo = document.getElementById('zetechLogoSmall');
+      smallLogo.innerHTML = `<img src="${imgData}" alt="Logo">`;
+    }
+    
+    showToast('success', 'Image uploaded successfully!');
+  };
+  reader.readAsDataURL(file);
+}
+
+// Load saved images on page load
+function loadSavedImages() {
+  const developerImg = localStorage.getItem('mentormatch_developer_image');
+  const institutionImg = localStorage.getItem('mentormatch_institution_image');
+  
+  if (developerImg) {
+    const container = document.getElementById('developerImageContainer');
+    container.classList.remove('placeholder');
+    container.innerHTML = `<img src="${developerImg}" alt="Developer">`;
+  }
+  
+  if (institutionImg) {
+    const container = document.getElementById('institutionLogoContainer');
+    container.innerHTML = `<img src="${institutionImg}" alt="Institution Logo">`;
+    
+    const smallLogo = document.getElementById('zetechLogoSmall');
+    smallLogo.innerHTML = `<img src="${institutionImg}" alt="Logo">`;
+  }
+}
+
+// ─── CLOSE MODAL ON OVERLAY CLICK ───────────────────────
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ─── INITIALIZE ──────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  loadSavedImages();
+});
+</script>
+</body>
+</html>
